@@ -1,0 +1,5 @@
+ALTER TABLE IF EXISTS tenant.users
+ADD COLUMN uuid UUID;
+
+ALTER TABLE IF EXISTS tenant.tenants
+ADD COLUMN uuid UUID;

@@ -5,7 +5,7 @@ import services.purple_automation.tenant.TenantDto;
 public class RegisterRequest {
 
 	private String email;
-	private String username;
+	//private String username;
 	private String password;
 	private Boolean joinExistingTenant = false;
 	private TenantDto tenant;
@@ -13,9 +13,8 @@ public class RegisterRequest {
     public RegisterRequest() {
     }
 
-    public RegisterRequest(String email, String username, String password, Boolean joinExistingTenant, TenantDto tenant) {
+    public RegisterRequest(String email, String password, Boolean joinExistingTenant, TenantDto tenant) {
         this.email = email;
-        this.username = username;
         this.password = password;
         this.joinExistingTenant = joinExistingTenant;
         this.tenant = tenant;
@@ -29,13 +28,13 @@ public class RegisterRequest {
         this.email = email;
     }
 
-    public String getUsername() {
-        return username;
-    }
+   // public String getUsername() {
+     //   return username;
+    //}
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
+    // public void setUsername(String username) {
+      //  this.username = username;
+    //}
 
     public String getPassword() {
         return password;

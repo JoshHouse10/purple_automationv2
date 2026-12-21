@@ -7,62 +7,52 @@ import services.purple_automation.common.AbstractEntity;
 @Table(name = "users", schema = "tenant")
 public class User extends AbstractEntity {
 
-    private String email;
-    private String username;
-    private String password;
-    private Role role;
-    @JoinColumn(name = "tenant_id")
-    @ManyToOne(optional = false)
-    private Tenant tenant;
+	private String email;
+	private String password;
+	private Role role;
 
-    public User() {
-    }
+	@JoinColumn(name = "tenant_id")
+	@ManyToOne(optional = false)
+	private Tenant tenant;
 
-    public User(String email, String username, String password, Role role, Tenant tenant) {
-        this.email = email;
-        this.username = username;
-        this.password = password;
-        this.role = role;
-        this.tenant = tenant;
-    }
+	public User() {}
 
-    public String getEmail() {
-        return email;
-    }
+	public User(String email, String password, Role role, Tenant tenant) {
+		this.email = email;
+		this.password = password;
+		this.role = role;
+		this.tenant = tenant;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public String getUsername() {
-        return username;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
+	public String getPassword() {
+		return password;
+	}
 
-    public String getPassword() {
-        return password;
-    }
+	public void setPassword(String password) {
+		this.password = password;
+	}
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+	public Role getRole() {
+		return role;
+	}
 
-    public Role getRole() {
-        return role;
-    }
+	public void setRole(Role role) {
+		this.role = role;
+	}
 
-    public void setRole(Role role) {
-        this.role = role;
-    }
+	public Tenant getTenant() {
+		return tenant;
+	}
 
-    public Tenant getTenant() {
-        return tenant;
-    }
-
-    public void setTenant(Tenant tenant) {
-        this.tenant = tenant;
-    }
+	public void setTenant(Tenant tenant) {
+		this.tenant = tenant;
+	}
 }

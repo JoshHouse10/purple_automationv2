@@ -41,7 +41,7 @@ public class AuthService {
 		}
 	}
 
-	private void validateUsername(String username) {
+	/*private void validateUsername(String username) {
 		if (username == null || username.trim().isBlank()) {
 			throw new IllegalArgumentException("please provide a valid username");
 		}
@@ -49,21 +49,21 @@ public class AuthService {
 		if (userRepository.findByUsername(username) != null) {
 			throw new IllegalArgumentException("user already exists with the provided username");
 		}
-	}
+	}*/
 
 	@Transactional
 	public String handleRegister(RegisterRequest request) {
 		String email = request.getEmail();
 		validateEmail(email);
 
-		String username = request.getUsername();
-		validateUsername(username);
+		//String username = request.getUsername();
+		//validateUsername(username);
 
 		String encodedPassword = securityConfig.passwordEncoder().encode(request.getPassword());
 
 		User user = new User();
 		user.setEmail(email);
-		user.setUsername(username);
+		//user.setUsername(username);
 		user.setPassword(encodedPassword);
 
 		Tenant tenant = new Tenant();

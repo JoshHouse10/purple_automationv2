@@ -4,14 +4,19 @@ package services.purple_automation.common;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import org.hibernate.annotations.UuidGenerator;
 
+import java.util.UUID;
+
+@MappedSuperclass
 public class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private String uuid;
+    @UuidGenerator
+    private UUID uuid;
 
     public Long getId() {
         return id;
@@ -21,11 +26,11 @@ public class AbstractEntity {
         this.id = id;
     }
 
-    public String getUuid() {
+    public UUID getUuid() {
         return uuid;
     }
 
-    public void setUuid(String uuid) {
+    public void setUuid(UUID uuid) {
         this.uuid = uuid;
     }
 }

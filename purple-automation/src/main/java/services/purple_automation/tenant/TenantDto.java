@@ -20,6 +20,12 @@ public class TenantDto {
         this.phoneNumber = phoneNumber;
     }
 
+    public TenantDto(String organisationName, String email, String phoneNumber) {
+        this.organisationName = organisationName;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+    }
+
     public Long getId() {
         return id;
     }
