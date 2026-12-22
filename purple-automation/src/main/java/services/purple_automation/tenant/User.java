@@ -8,7 +8,10 @@ import services.purple_automation.common.AbstractEntity;
 public class User extends AbstractEntity {
 
 	private String email;
+
 	private String password;
+
+	@Enumerated(EnumType.STRING)
 	private Role role;
 
 	@JoinColumn(name = "tenant_id")

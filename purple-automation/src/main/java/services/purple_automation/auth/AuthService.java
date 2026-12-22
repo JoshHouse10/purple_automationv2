@@ -1,6 +1,7 @@
 package services.purple_automation.auth;
 
 import java.util.stream.Stream;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import services.purple_automation.tenant.*;
@@ -11,15 +12,18 @@ public class AuthService {
 	private final SecurityConfig securityConfig;
 	private final UserRepository userRepository;
 	private final TenantRepository tenantRepository;
+	private final CustomUserDetailsService customUserDetailsService;
 
 	public AuthService(
 		SecurityConfig securityConfig,
 		UserRepository userRepository,
-		TenantRepository tenantRepository
+		TenantRepository tenantRepository,
+		CustomUserDetailsService customUserDetailsService
 	) {
 		this.securityConfig = securityConfig;
 		this.userRepository = userRepository;
 		this.tenantRepository = tenantRepository;
+		this.customUserDetailsService = customUserDetailsService;
 	}
 
 	private boolean isValidEmail(String email) {
@@ -31,13 +35,14 @@ public class AuthService {
 		);
 	}
 
-	private void validateEmail(String email) {
+	private void validateEmail(String email, Boolean existingCheck) {
 		if (!isValidEmail(email)) {
 			throw new IllegalArgumentException("please provide a valid email");
 		}
-
-		if (userRepository.findByEmail(email) != null) {
-			throw new IllegalArgumentException("user already exists with the provided email");
+		if (existingCheck) {
+			if (userRepository.findByEmail(email) != null) {
+				throw new IllegalArgumentException("user already exists with the provided email");
+			}
 		}
 	}
 
@@ -54,7 +59,7 @@ public class AuthService {
 	@Transactional
 	public String handleRegister(RegisterRequest request) {
 		String email = request.getEmail();
-		validateEmail(email);
+		validateEmail(email, true);
 
 		//String username = request.getUsername();
 		//validateUsername(username);
@@ -84,5 +89,22 @@ public class AuthService {
 			userRepository.save(user);
 		}
 		return user.getId() != null ? "user successfully registered" : "registration failed";
+	}
+
+	public String handleLogin(LoginRequest request) {
+		String email = request.getEmail();
+		validateEmail(email, false);
+
+		User user = userRepository.findByEmail(email);
+		if (user == null) {
+			throw new RuntimeException("no user found");
+		}
+		String password = request.getPassword();
+
+		if (!securityConfig.passwordEncoder().matches(password, user.getPassword())) {
+			throw new RuntimeException("incorrect password");
+		}
+
+		return "jwt";
 	}
 }

@@ -20,6 +20,8 @@ public class Tenant extends AbstractEntity {
     public Tenant() {
     }
 
+
+
     public Tenant(String organisationName, String email, String phoneNumber, List<User> users) {
         this.organisationName = organisationName;
         this.email = email;
