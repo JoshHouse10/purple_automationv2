@@ -13,17 +13,20 @@ public class AuthService {
 	private final UserRepository userRepository;
 	private final TenantRepository tenantRepository;
 	private final CustomUserDetailsService customUserDetailsService;
+	private final JwtUtil jwtUtil;
 
 	public AuthService(
 		SecurityConfig securityConfig,
 		UserRepository userRepository,
 		TenantRepository tenantRepository,
-		CustomUserDetailsService customUserDetailsService
+		CustomUserDetailsService customUserDetailsService,
+		JwtUtil jwtUtil
 	) {
 		this.securityConfig = securityConfig;
 		this.userRepository = userRepository;
 		this.tenantRepository = tenantRepository;
 		this.customUserDetailsService = customUserDetailsService;
+		this.jwtUtil = jwtUtil;
 	}
 
 	private boolean isValidEmail(String email) {
@@ -105,6 +108,6 @@ public class AuthService {
 			throw new RuntimeException("incorrect password");
 		}
 
-		return "jwt";
+		return jwtUtil.generateToken(user.getEmail());
 	}
 }
