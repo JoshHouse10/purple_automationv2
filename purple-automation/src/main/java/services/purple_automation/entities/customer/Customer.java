@@ -2,13 +2,13 @@ package services.purple_automation.entities.customer;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import services.purple_automation.common.AbstractEntity;
+import services.purple_automation.tenant.TenantOwnedEntity;
 
 import java.math.BigDecimal;
 import java.util.Locale;
 @Entity
 @Table(name = "customers", schema = "customer")
-public class Customer extends AbstractEntity {
+public class Customer extends TenantOwnedEntity {
     
     private String reference;
     private String name;
