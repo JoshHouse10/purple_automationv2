@@ -1,7 +1,9 @@
 package services.purple_automation.entities.customer;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import services.purple_automation.tenant.TenantOwnedEntity;
 
 import java.math.BigDecimal;
@@ -9,7 +11,7 @@ import java.util.Locale;
 @Entity
 @Table(name = "customers", schema = "customer")
 public class Customer extends TenantOwnedEntity {
-    
+    @Column(unique = true)
     private String reference;
     private String name;
     private String email;

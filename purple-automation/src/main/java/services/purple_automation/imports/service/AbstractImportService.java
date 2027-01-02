@@ -1,5 +1,6 @@
 package services.purple_automation.imports.service;
 
+import org.apache.commons.csv.CSVRecord;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -25,5 +26,9 @@ public class AbstractImportService {
   public void processFile(MultipartFile file) throws IOException {
     validateFile(file);
 
+  }
+
+  public void validateRow(CSVRecord row) {
+    // do nothing
   }
 }

@@ -4,7 +4,9 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import services.purple_automation.entities.customer.Customer;
 import services.purple_automation.entities.quotes.Quote;
+import services.purple_automation.repositories.CustomerRepository;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -33,6 +35,12 @@ public class QuoteImportService extends AbstractImportService {
 
   private final Set<String> requiredFields = Set.of(QUOTE_REFERENCE, QUOTE_DATE, CUSTOMER_REFERENCE, VAT_RATE, TOTAL_EXCL_VAT);
 
+  private final CustomerRepository customerRepository;
+
+  public QuoteImportService(CustomerRepository customerRepository) {
+    this.customerRepository = customerRepository;
+  }
+
   @Override
   public void processFile(MultipartFile file) throws IOException {
     super.processFile(file);
@@ -53,6 +61,12 @@ public class QuoteImportService extends AbstractImportService {
 
     for (CSVRecord row : rows) {
       Quote quote = new Quote();
+      String customerRef = row.get("customerReference");
+      if (customerRef == null || customerRef.isEmpty())
+        throw new IllegalArgumentException(String.format("Failed to import row %s - no customer reference provided", String.valueOf(row.getRecordNumber())));
+
+      Customer customer = customerRepository.findCustomerByReference(customerRef).orElse(null);
+
 
       for (String header : suppliedHeaders) {
         quote.setFromField(header, row.get(header));
@@ -60,4 +74,5 @@ public class QuoteImportService extends AbstractImportService {
     }
 
   }
+
 }
